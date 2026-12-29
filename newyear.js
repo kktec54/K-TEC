@@ -10,7 +10,15 @@
     const now = Date.now();
     if (now < START || now >= END) return;
 
-    document.querySelector('.newyear-greeting').hidden = false;
+    const greeting = document.querySelector('.newyear-greeting');
+    greeting.hidden = false;
+
+    // 毛筆風の書体を、期間中だけ、使う文字の分だけ読み込む（#74）
+    const font = document.createElement('link');
+    font.rel = 'stylesheet';
+    font.href = `https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap&text=${encodeURIComponent(greeting.textContent)}`;
+    document.head.appendChild(font);
+
     document.documentElement.classList.add('is-newyear');
 
     const content = document.querySelector('.hero-content');
