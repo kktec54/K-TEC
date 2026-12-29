@@ -2,7 +2,8 @@
  * トップページのオープニング（金の龍の動画）（#52）
  * - 終わったら window.ktecIntroDone（Promise）を解決する。
  *   ロゴ・見出し・ハロウィンの演出は、これを待ってから始める。
- * - 流すのは、日本時間で4と5のつく日（4・5・14・15・24・25日）だけ。
+ * - 流すのは、日本時間で4と5のつく日（4・5・14・15・24・25日）と、
+ *   2027年1月1日〜7日の毎日（新年。#70）だけ。
  * - 同じタブで2回目に開いたとき・自動で流せないときは飛ばす。
  */
 (function () {
@@ -21,7 +22,10 @@
     try {
         day = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', day: 'numeric' }).format(new Date()));
     } catch (e) { /* 使えないときは PC の日付で決める */ }
-    const isShowDay = SHOW_DAYS.includes(day);
+    // 新年のあいさつ（newyear.js）と同じ期間は毎日流す（#70）
+    const now = Date.now();
+    const isNewYear = now >= Date.parse('2027-01-01T00:00:00+09:00') && now < Date.parse('2027-01-08T00:00:00+09:00');
+    const isShowDay = isNewYear || SHOW_DAYS.includes(day);
 
     if (!overlay || seen || !isShowDay) {
         if (overlay) overlay.remove();
