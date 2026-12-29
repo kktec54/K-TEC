@@ -39,11 +39,11 @@
   position: absolute;
   bottom: 0;
   height: 250px;
-  aspect-ratio: 160 / 270;
+  aspect-ratio: 284 / 552;
   pointer-events: none;
 }
 
-.newyear-kadomatsu svg {
+.newyear-kadomatsu img {
   display: block;
   width: 100%;
   height: 100%;
@@ -84,5 +84,11 @@
 @media (min-width: 769px) and (max-width: 1099px) {
   .newyear-kadomatsu {
     height: 190px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .newyear-kadomatsu {
+    height: 290px;
   }
 }
